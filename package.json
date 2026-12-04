@@ -1,0 +1,8 @@
+{
+  "name": "unprompted",
+  "private": true,
+  "description": "Builds The Chartered Channel website, which lives in ./website",
+  "scripts": {
+    "build": "cd website && npm ci && npm run build"
+  }
+}
