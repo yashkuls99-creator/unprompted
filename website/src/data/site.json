@@ -6,14 +6,14 @@
   "instagram": {
     "handle": "thecharteredchannel",
     "url": "https://www.instagram.com/thecharteredchannel/",
-    "followerCount": "53K+",
+    "followerCount": "55K+",
     "_followerCountNote": "Verify on Instagram before launch and update this value whenever it changes."
   },
   "contact": {
-    "email": "",
-    "phone": "",
-    "phoneDisplay": "",
-    "whatsapp": "",
+    "email": "thecharteredchannel@gmail.com",
+    "phone": "+91 8800848589",
+    "phoneDisplay": "+91 88008 48589",
+    "whatsapp": "918800848589",
     "whatsappMessage": "Hi The Chartered Channel, I'd like to discuss a brand collaboration."
   },
   "heroPhoto": {
@@ -38,7 +38,11 @@
   ],
   "brands": [],
   "_brandsExample": [
-    { "name": "Brand Name", "logo": "logos/brand-name.svg", "url": "https://brand.example" }
+    {
+      "name": "Brand Name",
+      "logo": "logos/brand-name.svg",
+      "url": "https://brand.example"
+    }
   ],
   "seo": {
     "title": "The Chartered Channel | Finance Creators & UGC Studio",
