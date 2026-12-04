@@ -181,6 +181,17 @@ Cloudflare Pages' free plan allows commercial sites and includes free HTTPS. Che
 
 **Automatic redeploys:** every push to the production branch (usually `main`) rebuilds and publishes the site. Pushes to other branches create preview links.
 
+### If Cloudflare only offers "Workers" (newer dashboard)
+Cloudflare's newer dashboard sends Git imports to **Workers**. The project includes a `wrangler.jsonc` file, so this works too:
+- **Project name:** `thecharteredchannel` (it must match `"name"` in `website/wrangler.jsonc`)
+- **Build command:** `npm run build`
+- **Deploy command:** `npx wrangler deploy`
+- **Advanced settings → Path / root directory:** `website`
+- **Production branch:** the branch that holds the website
+- **Build variable:** `NODE_VERSION` = `22`
+
+With Workers, a custom domain needs the domain's nameservers moved to Cloudflare (free).
+
 ### Connect your existing domain
 1. In your Pages project → **Custom domains → Set up a custom domain** → enter e.g. `www.yourdomain.com`.
 2. Follow the on-screen DNS instructions:
