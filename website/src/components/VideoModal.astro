@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog class="vmodal" data-vmodal aria-labelledby="vmodal-brand">
+  <div class="vmodal__stage" data-vmodal-stage>
+    <button class="vmodal__close" type="button" data-vmodal-close aria-label="Close video">
+      <Icon name="x" />
+    </button>
+    <div class="vmodal__player">
+      <video data-vmodal-video controls playsinline preload="none"></video>
+      <div class="vmodal__loader" aria-hidden="true"><span></span></div>
+      <div class="vmodal__error" role="alert">
+        <p>This video couldn't be played here.</p>
+        <a class="btn btn--primary" data-vmodal-fallback href="#" target="_blank" rel="noopener" hidden>
+          <span data-vmodal-fallback-label>Watch elsewhere</span> <Icon name="arrowUpRight" />
+        </a>
+      </div>
+    </div>
+    <div class="vmodal__caption">
+      <p class="vmodal__brand" id="vmodal-brand" data-vmodal-brand></p>
+      <p class="vmodal__campaign" data-vmodal-campaign></p>
+      <a class="vmodal__alt" data-vmodal-alt href="#" target="_blank" rel="noopener" hidden>
+        <span data-vmodal-alt-label></span> <Icon name="arrowUpRight" />
+      </a>
+    </div>
+  </div>
+</dialog>

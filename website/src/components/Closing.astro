@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+---
+<section class="closing" id="start" data-chapter-section="closing" data-chapter-num="05" data-chapter-label="Next" aria-labelledby="closing-title">
+  <svg class="closing__orbits" viewBox="0 0 1000 1000" aria-hidden="true">
+    <g class="spin"><circle cx="500" cy="500" r="480" stroke-dasharray="2 12"/><circle cx="500" cy="20" r="4" fill="#a5b4fc" stroke="none"/></g>
+    <g class="spin spin--rev"><circle cx="500" cy="500" r="380"/><circle cx="880" cy="500" r="3" fill="#67e8f9" stroke="none"/></g>
+    <circle cx="500" cy="500" r="280" stroke-dasharray="1 8"/>
+  </svg>
+  <div class="closing__glow" aria-hidden="true"></div>
+  <div class="container closing__inner">
+    <p class="eyebrow" data-reveal>Your next campaign starts here</p>
+    <h2 id="closing-title" class="display closing__title">
+      <span class="line-mask"><span class="line-inner">Let's create something</span></span>
+      <span class="line-mask"><span class="line-inner"><span class="serif glow-text">worth watching.</span></span></span>
+    </h2>
+    <p class="lede" data-reveal>Have a campaign in mind? Let's bring your brand's story to life.</p>
+    <div data-reveal style="margin-top:1rem">
+      <a class="btn btn--primary btn--xl" href="/contact" data-magnetic>Work With Us <Icon name="arrowUpRight" /></a>
+    </div>
+  </div>
+</section>

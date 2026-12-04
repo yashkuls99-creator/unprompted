@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { site, getBrands, resolveImage } from '../lib/content';
+
+const brands = getBrands();
+const followers = site.instagram.followerCount;
+const match = followers.match(/^([\d.]+)(.*)$/);
+const groups = 2; // the list is duplicated once for a seamless loop
+---
+<section class="section container" id="work" data-chapter-section="credibility" data-chapter-num="00" data-chapter-label="Credibility" aria-labelledby="cred-title">
+  <h2 id="cred-title" class="sr-only">Why brands work with us</h2>
+  <div class="stats">
+    {followers && (
+      <div class="stat" data-reveal>
+        <p class="stat__value">
+          {match ? <><span data-count={match[1]}>{match[1]}</span>{match[2]}</> : followers}
+        </p>
+        <p class="stat__label">Instagram community following The Chartered Channel</p>
+      </div>
+    )}
+    <div class="stat" data-reveal>
+      <p class="stat__value"><span data-count="2">2</span></p>
+      <p class="stat__label">Qualified Chartered Accountants behind every script</p>
+    </div>
+    <div class="stat" data-reveal>
+      <p class="stat__value"><span class="serif">Finance</span></p>
+      <p class="stat__label">Focused content creators — money, business and fintech</p>
+    </div>
+  </div>
+
+  {brands.length > 0 && (
+    <div class="trusted">
+      <div class="trusted__head">
+        <h3 class="display trusted__title" data-reveal>Trusted by <span class="serif grad-text">brands.</span></h3>
+        <p class="eyebrow" data-reveal>Brands we've created with</p>
+      </div>
+      <div class="marquee" data-marquee style={`--dur:${Math.max(24, brands.length * 6)}s`}>
+        <div class="marquee__track">
+          {Array.from({ length: groups }, (_, g) => (
+            <ul class="marquee__group" aria-hidden={g > 0 ? 'true' : undefined}>
+              {brands.map((b) => {
+                const logo = resolveImage(b.logo);
+                const inner = logo
+                  ? typeof logo === 'string'
+                    ? <img src={logo} alt={g ? '' : b.name} loading="lazy" height="44" />
+                    : <Image src={logo} alt={g ? '' : b.name} height={88} loading="lazy" />
+                  : <span>{b.name}</span>;
+                return (
+                  <li class:list={['marquee__item', { 'marquee__item--text': !logo, 'marquee__item--placeholder': b.placeholder }]}>
+                    {b.url && !g ? <a href={b.url} target="_blank" rel="noopener">{inner}</a> : inner}
+                  </li>
+                );
+              })}
+            </ul>
+          ))}
+        </div>
+        <button class="marquee__pause" type="button" data-marquee-toggle aria-label="Pause logo animation">
+          <Icon name="pause" />
+        </button>
+      </div>
+    </div>
+  )}
+</section>

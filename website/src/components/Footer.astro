@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../lib/content';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <p class="footer__brand">{site.brandName}</p>
+      <p class="footer__tag">{site.tagline}</p>
+    </div>
+    <div class="footer__links">
+      <a href={site.instagram.url} target="_blank" rel="noopener"><Icon name="instagram" /> Instagram</a>
+      <a href="/contact"><Icon name="mail" /> Contact</a>
+    </div>
+    <p class="footer__copy">© <span data-year>{year}</span> {site.brandName}</p>
+  </div>
+</footer>
+<script is:inline>document.querySelectorAll('[data-year]').forEach(function(el){el.textContent=new Date().getFullYear()});</script>

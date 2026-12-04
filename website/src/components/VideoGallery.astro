@@ -1,0 +1,33 @@
+---
+import VideoCard from './VideoCard.astro';
+import Icon from './Icon.astro';
+import { site, getPortfolio, type PortfolioType } from '../lib/content';
+
+interface Props { type: PortfolioType; initial?: number; }
+const { type, initial = 12 } = Astro.props;
+const items = getPortfolio(type);
+const id = `gallery-${type}`;
+---
+{items.length > 0 ? (
+  <>
+    <ul class="gallery" id={id} data-gallery>
+      {items.map((item, i) => (
+        <li class="gallery__item" hidden={i >= initial} data-card>
+          <VideoCard item={item} />
+        </li>
+      ))}
+    </ul>
+    {items.length > initial && (
+      <div class="gallery-more">
+        <button class="btn btn--ghost" type="button" data-show-more={id} aria-controls={id}>
+          Show more work <Icon name="plus" />
+        </button>
+      </div>
+    )}
+  </>
+) : (
+  <div class="gallery-empty" data-reveal>
+    <p>{type === 'ugc' ? 'New UGC work is' : 'New collaborations are'} being added here. In the meantime, see our latest reels on Instagram.</p>
+    <a class="btn btn--ghost" href={site.instagram.url} target="_blank" rel="noopener"><Icon name="instagram" /> @{site.instagram.handle}</a>
+  </div>
+)}

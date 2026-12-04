@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, getContact } from '../lib/content';
+
+const c = getContact();
+const channels = [
+  c.email && { key: 'email', label: 'Business email', icon: 'mail', ...c.email, external: false },
+  c.whatsapp && { key: 'whatsapp', label: 'WhatsApp', icon: 'whatsapp', ...c.whatsapp, external: true },
+  c.phone && { key: 'phone', label: 'Phone', icon: 'phone', ...c.phone, external: false },
+  c.instagram && { key: 'instagram', label: 'Instagram', icon: 'instagram', ...c.instagram, external: true },
+].filter(Boolean) as { key: string; label: string; icon: 'mail' | 'whatsapp' | 'phone' | 'instagram'; value: string; href: string; external: boolean }[];
+---
+<Base title={`Contact | ${site.brandName}`} description={`Work with ${site.brandName} — a CA-led finance content studio for UGC, fintech content and Instagram brand collaborations.`} onHome={false} chapter="contact">
+  <section class="container contact-hero" data-chapter-section="contact" data-chapter-num="—" data-chapter-label="Contact">
+    <a class="back-link" href="/"><Icon name="arrowLeft" /> Back to home</a>
+    <h1 class="display contact-hero__title">
+      <span class="line-mask"><span class="line-inner">Great content starts</span></span>
+      <span class="line-mask"><span class="line-inner">with a <span class="serif grad-text">conversation.</span></span></span>
+    </h1>
+    <p class="lede" data-reveal>Tell us what you're working on. We'd love to explore how The Chartered Channel can collaborate with your brand.</p>
+  </section>
+
+  <section class="container" aria-label="Contact options">
+    <ul class="channels">
+      {channels.map((ch) => (
+        <li class:list={['channel', `channel--${ch.key}`]} data-reveal>
+          <a class="channel__link" href={ch.href} {...(ch.external ? { target: '_blank', rel: 'noopener' } : {})}>
+            <span class="channel__icon" aria-hidden="true"><Icon name={ch.icon} /></span>
+            <span>
+              <span class="channel__label">{ch.label}</span>
+              <span class="channel__value">{ch.value}</span>
+            </span>
+            <Icon name="arrowUpRight" class="channel__arrow" />
+          </a>
+          {ch.key === 'email' && (
+            <div class="channel__actions">
+              <button class="copy-btn" type="button" data-copy={ch.value}>
+                <span data-copy-icon><Icon name="copy" /></span><span data-copy-label>Copy email</span>
+              </button>
+              <span class="sr-only" aria-live="polite" data-copy-status></span>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
