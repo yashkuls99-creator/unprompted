@@ -1,0 +1,56 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { resolveImage, externalFallback, type PortfolioItem } from '../lib/content';
+
+interface Props { item: PortfolioItem; eager?: boolean; }
+const { item, eager = false } = Astro.props;
+
+const thumb = resolveImage(item.thumbnail);
+const fallback = externalFallback(item);
+const playable = !!item.videoUrl;
+const label = `${playable ? 'Play' : fallback?.label ?? 'View'}: ${item.brandName}${item.campaignTitle ? ` — ${item.campaignTitle}` : ''}`;
+const Tag = playable ? 'button' : fallback ? 'a' : 'div';
+const tagProps = playable
+  ? {
+      type: 'button' as const,
+      'data-video': item.videoUrl,
+      'data-brand': item.brandName,
+      'data-campaign': item.campaignTitle || '',
+      'data-fallback': fallback?.href || '',
+      'data-fallback-label': fallback?.label || '',
+    }
+  : fallback
+    ? { href: fallback.href, target: '_blank', rel: 'noopener' }
+    : {};
+---
+<article class="vcard">
+  <Tag class="vcard__frame" aria-label={label} {...tagProps}>
+    <span class="vcard__img">
+      {thumb
+        ? typeof thumb === 'string'
+          ? <img src={thumb} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" width="540" height="960" />
+          : <Picture src={thumb} alt="" formats={['avif', 'webp']} widths={[240, 360, 540]} sizes="(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        : null}
+    </span>
+    {item.category && <span class="vcard__tag">{item.category}</span>}
+    {!playable && fallback && (
+      <span class="vcard__tag vcard__tag--right"><Icon name="external" /> <span class="vcard__tag-text">{item.instagramUrl ? 'Instagram' : 'External'}</span></span>
+    )}
+    {item.placeholder && <span class="vcard__tag vcard__tag--warn">Dev placeholder</span>}
+    {(playable || fallback) && (
+      <span class:list={['vcard__play', { 'vcard__play--ext': !playable }]} aria-hidden="true">
+        {playable ? <Icon name="playFilled" /> : <Icon name="arrowUpRight" />}
+      </span>
+    )}
+  </Tag>
+  <div class="vcard__meta">
+    <h3 class="vcard__brand">{item.brandName}</h3>
+    {item.campaignTitle && <p class="vcard__campaign">{item.campaignTitle}</p>}
+    {item.portfolioType === 'instagram' && item.instagramUrl && playable && (
+      <a class="vcard__ig" href={item.instagramUrl} target="_blank" rel="noopener">
+        View on Instagram <Icon name="arrowUpRight" /><span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    )}
+  </div>
+</article>

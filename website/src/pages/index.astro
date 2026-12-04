@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Credibility from '../components/Credibility.astro';
+import VideoGallery from '../components/VideoGallery.astro';
+import Studio from '../components/Studio.astro';
+import Closing from '../components/Closing.astro';
+import VideoModal from '../components/VideoModal.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../lib/content';
+---
+<Base>
+  <Hero />
+  <Credibility />
+
+  <section class="section container chapter-ugc" id="ugc" data-chapter-section="ugc" data-chapter-num="01" data-chapter-label="UGC" aria-labelledby="ugc-title">
+    <div class="section-head">
+      <div class="section-head__top">
+        <p class="section-num" data-reveal><b><span>01</span></b> / UGC Production</p>
+      </div>
+      <div class="section-head__row">
+        <h2 id="ugc-title" class="display section-title">
+          <span class="line-mask"><span class="line-inner">Made for brands.</span></span>
+          <span class="line-mask"><span class="line-inner"><span class="serif">Built for attention.</span></span></span>
+        </h2>
+        <p class="lede" data-reveal>Authentic, creator-led videos designed for brand-owned channels, digital campaigns and paid advertising.</p>
+      </div>
+    </div>
+    <VideoGallery type="ugc" />
+  </section>
+
+  <section class="section container chapter-ig" id="collaborations" data-chapter-section="instagram" data-chapter-num="02" data-chapter-label="Collaborations" aria-labelledby="ig-title">
+    <div class="section-head">
+      <div class="section-head__top">
+        <p class="section-num" data-reveal><b><span>02</span></b> / Influencer Collaborations</p>
+      </div>
+      <div class="section-head__row">
+        <h2 id="ig-title" class="display section-title">
+          <span class="line-mask"><span class="line-inner">Brands meet</span></span>
+          <span class="line-mask"><span class="line-inner"><span class="serif">our community.</span></span></span>
+        </h2>
+        <p class="lede" data-reveal>Finance-first brand integrations published on The Chartered Channel, connecting brands with an audience interested in money, business and financial education.</p>
+      </div>
+    </div>
+    <VideoGallery type="instagram" />
+    <a class="ig-banner" href={site.instagram.url} target="_blank" rel="noopener" data-reveal>
+      <div>
+        <p class="eyebrow">Follow the channel</p>
+        <p class="ig-banner__handle" style="margin-top:.9rem">@{site.instagram.handle}</p>
+        <p class="ig-banner__sub">{site.instagram.followerCount ? `${site.instagram.followerCount} people learning money with us on Instagram.` : 'Money, business and financial education on Instagram.'}</p>
+      </div>
+      <span class="btn btn--primary"><Icon name="instagram" /> Open Instagram</span>
+    </a>
+  </section>
+
+  <Studio />
+  <Closing />
+  <VideoModal />
+</Base>

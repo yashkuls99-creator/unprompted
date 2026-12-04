@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { site, resolveImage } from '../lib/content';
+
+const services = [
+  { name: 'UGC Video Production', text: 'Authentic, relatable, professionally produced short-form videos for brand-owned social media channels.' },
+  { name: 'Instagram Brand Collaborations', text: 'Sponsored reels and organic brand integrations published on The Chartered Channel.' },
+  { name: 'Performance Ad Creatives', text: 'Attention-grabbing short-form video content designed for paid social campaigns.' },
+  { name: 'Finance & Fintech Content', text: 'Simplifying complex financial concepts with professional financial expertise.' },
+  { name: 'Scriptwriting & Creative Strategy', text: 'Research-driven scripts, engaging hooks, storytelling and creative concepts tailored to campaign objectives.' },
+  { name: 'Product Explainers', text: 'Clear, engaging videos that help audiences understand financial products and digital services.' },
+];
+---
+<div class="sheet" data-sheet>
+  <section class="section container" id="services" aria-labelledby="services-title" data-chapter-section="studio" data-chapter-num="03" data-chapter-label="Services">
+    <div class="services">
+      <div class="services__head">
+        <p class="section-num" data-reveal><b><span>03</span></b> Services</p>
+        <h2 id="services-title" class="display services__title" style="margin-top:1.5rem">
+          <span class="line-mask"><span class="line-inner">More than</span></span>
+          <span class="line-mask"><span class="line-inner"><span class="serif">content.</span></span></span>
+        </h2>
+        <p class="lede" style="margin-top:1.5rem" data-reveal>Creative solutions for brands — from the first hook to the final cut.</p>
+      </div>
+      <ul class="svc-list" data-accordion>
+        {services.map((s, i) => (
+          <li class:list={['svc', { 'is-open': i === 0 }]} data-reveal>
+            <button class="svc__btn" type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`svc-${i}`} id={`svc-btn-${i}`}>
+              <span class="svc__name">{s.name}</span>
+              <span class="svc__icon" aria-hidden="true"><Icon name="plus" /></span>
+            </button>
+            <div class="svc__panel" id={`svc-${i}`} role="region" aria-labelledby={`svc-btn-${i}`}>
+              <div><p>{s.text}</p></div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="founders section container" id="about" style="padding-top:0" aria-labelledby="about-title" data-chapter-section="studio" data-chapter-num="04" data-chapter-label="About">
+    <p class="section-num" data-reveal><b><span>04</span></b> The creators</p>
+    <h2 id="about-title" class="display founders__title" style="margin-top:1.5rem">
+      <span class="line-mask"><span class="line-inner">Finance is our expertise.</span></span>
+      <span class="line-mask"><span class="line-inner"><span class="serif">Storytelling</span> is our craft.</span></span>
+    </h2>
+    <div class="founders__intro">
+      <p data-reveal>The Chartered Channel combines Chartered Accountancy expertise with modern digital storytelling.</p>
+      <p data-reveal>Our professional financial knowledge lets us simplify complex concepts — while creating content that feels relatable, engaging and genuinely worth watching.</p>
+    </div>
+    <div class="founder-grid">
+      {site.founders.map((f) => {
+        const photo = resolveImage(f.photo);
+        return (
+          <article class="founder">
+            <div class="founder__frame" data-portrait>
+              {photo
+                ? typeof photo === 'string'
+                  ? <img src={photo} alt={f.name} loading="lazy" width="800" height="1000" />
+                  : <Image src={photo} alt={f.name} widths={[400, 640, 900]} sizes="(min-width: 760px) 45vw, 92vw" loading="lazy" format="webp" />
+                : (
+                  <div class="founder__mono" role="img" aria-label={`${f.name} — photograph coming soon`}>
+                    <span>{f.initials}</span>
+                    <small>Portrait coming soon</small>
+                  </div>
+                )}
+            </div>
+            <div data-reveal>
+              <p class="founder__role">{f.role}</p>
+              <h3 class="founder__name" style="margin-top:.7rem">{f.name}</h3>
+              {f.bio && <p class="founder__bio" style="margin-top:.9rem">{f.bio}</p>}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</div>

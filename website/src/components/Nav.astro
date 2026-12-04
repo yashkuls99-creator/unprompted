@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../lib/content';
+
+interface Props { onHome?: boolean; }
+const { onHome = true } = Astro.props;
+const base = onHome ? '' : '/';
+const links = [
+  { href: `${base}#work`, label: 'Our Work', id: 'work' },
+  { href: `${base}#ugc`, label: 'UGC', id: 'ugc' },
+  { href: `${base}#collaborations`, label: 'Collaborations', id: 'collaborations' },
+  { href: `${base}#about`, label: 'About', id: 'about' },
+];
+---
+<header class="nav" data-nav>
+  <a href="/" class="wordmark">
+    <span class="wordmark__mark" aria-hidden="true">CC</span>
+    <span class="wordmark__text">The <em>Chartered</em> Channel</span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    {links.map((l) => <a href={l.href} data-nav-link={l.id}>{l.label}</a>)}
+  </nav>
+  <div class="nav__right">
+    <a href="/contact" class="btn btn--primary nav__cta" data-magnetic aria-current={!onHome ? 'page' : undefined}>
+      Work With Us <Icon name="arrowUpRight" />
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+      <span></span><b class="sr-only">Open menu</b>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" data-menu aria-label="Menu" inert>
+  <ol>
+    {links.map((l) => <li><a class="mobile-menu__link" href={l.href}>{l.label}</a></li>)}
+    <li><a class="mobile-menu__link" href="/contact">Work With Us</a></li>
+  </ol>
+  <div class="mobile-menu__foot">
+    <a class="btn btn--ghost" href={site.instagram.url} target="_blank" rel="noopener">
+      <Icon name="instagram" /> @{site.instagram.handle}
+    </a>
+  </div>
+</div>
