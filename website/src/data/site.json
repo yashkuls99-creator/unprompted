@@ -24,14 +24,14 @@
     {
       "name": "CA Yash Kulshrestha",
       "role": "Chartered Accountant · Co-founder",
-      "bio": "",
+      "bio": "Chartered Accountant, tax professional and the reason your finance feed suddenly makes sense. Yash turns balance sheets into scripts, and scripts into reels people actually watch till the end.",
       "photo": "founders/yash.jpg",
       "initials": "YK"
     },
     {
       "name": "CA Shubham Kumar",
       "role": "Chartered Accountant · Co-founder",
-      "bio": "",
+      "bio": "Chartered Accountant who files returns by day and films reels by… also day. Shubham brings tax-desk precision to UGC, so every hook is catchy and every number is correct.",
       "photo": "founders/shubham.jpg",
       "initials": "SK"
     }
@@ -39,67 +39,67 @@
   "brands": [
     {
       "name": "Bajaj Finance",
-      "logo": "",
+      "logo": "logos/bajaj-finance.png",
       "url": ""
     },
     {
       "name": "HDFC Life",
-      "logo": "",
+      "logo": "logos/hdfc-life.png",
       "url": ""
     },
     {
       "name": "Canara HSBC Life Insurance",
-      "logo": "",
+      "logo": "logos/canara-hsbc-life-insurance.png",
       "url": ""
     },
     {
       "name": "Slice",
-      "logo": "",
+      "logo": "logos/slice.png",
       "url": ""
     },
     {
       "name": "Dhan",
-      "logo": "",
+      "logo": "logos/dhan.png",
       "url": ""
     },
     {
       "name": "KreditPe",
-      "logo": "",
+      "logo": "logos/kreditpe.png",
       "url": ""
     },
     {
       "name": "Capmint",
-      "logo": "",
+      "logo": "logos/capmint.png",
       "url": ""
     },
     {
       "name": "Precize",
-      "logo": "",
+      "logo": "logos/precize.png",
       "url": ""
     },
     {
       "name": "Sahi",
-      "logo": "",
+      "logo": "logos/sahi.png",
       "url": ""
     },
     {
       "name": "Invsify",
-      "logo": "",
+      "logo": "logos/invsify.png",
       "url": ""
     },
     {
       "name": "Safewent",
-      "logo": "",
+      "logo": "logos/safewent.png",
       "url": ""
     },
     {
       "name": "PayRupik",
-      "logo": "",
+      "logo": "logos/payrupik.png",
       "url": ""
     },
     {
       "name": "Novelty Wealth",
-      "logo": "",
+      "logo": "logos/novelty-wealth.png",
       "url": ""
     }
   ],
@@ -116,5 +116,5 @@
     "ogImage": "/og-image.png"
   },
   "logo": "brand/logo.png",
-  "_brandsNote": "Names show as text in the \"Trusted by brands\" strip. Add a logo path (e.g. \"logos/dhan.png\" in src/assets/logos) to show a logo instead."
+  "_brandsNote": "Each logo sits on a matching white card, sized automatically by its shape. Add new logos to src/assets/logos (transparent PNG or SVG works best)."
 }

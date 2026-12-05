@@ -7,12 +7,12 @@
       "campaignTitle": "",
       "portfolioType": "ugc",
       "format": "vertical",
-      "thumbnail": "https://res.cloudinary.com/eqexefrq/video/upload/so_1,w_540,h_960,c_fill,q_auto/v1796458912/Novelty_Wealth.jpg",
+      "thumbnail": "thumbnails/novelty-wealth.jpg",
       "videoUrl": "https://res.cloudinary.com/eqexefrq/video/upload/v1796458912/Novelty_Wealth.mp4",
       "instagramUrl": "",
       "driveUrl": "",
       "externalUrl": "",
-      "category": "",
+      "category": "Wealth",
       "featured": false,
       "displayOrder": 1
     },
@@ -27,7 +27,7 @@
       "instagramUrl": "",
       "driveUrl": "",
       "externalUrl": "",
-      "category": "",
+      "category": "Lending",
       "featured": false,
       "displayOrder": 2
     },
@@ -42,7 +42,7 @@
       "instagramUrl": "",
       "driveUrl": "",
       "externalUrl": "",
-      "category": "",
+      "category": "Trading",
       "featured": false,
       "displayOrder": 3
     },
@@ -57,7 +57,7 @@
       "instagramUrl": "",
       "driveUrl": "",
       "externalUrl": "https://youtu.be/NZ-N8eyHzb4",
-      "category": "",
+      "category": "Insurance",
       "featured": false,
       "displayOrder": 4
     },
@@ -72,7 +72,7 @@
       "instagramUrl": "",
       "driveUrl": "",
       "externalUrl": "https://youtu.be/kV8L76vvYzc",
-      "category": "",
+      "category": "Insurance",
       "featured": false,
       "displayOrder": 5
     },
@@ -87,7 +87,7 @@
       "instagramUrl": "https://www.instagram.com/reel/DeR1bX2xUTk/",
       "driveUrl": "",
       "externalUrl": "",
-      "category": "",
+      "category": "Lending",
       "featured": false,
       "displayOrder": 1
     },
@@ -102,7 +102,7 @@
       "instagramUrl": "https://www.instagram.com/reel/DZKtfY2yDwZ/",
       "driveUrl": "",
       "externalUrl": "",
-      "category": "",
+      "category": "Insurance",
       "featured": false,
       "displayOrder": 2
     },
@@ -117,7 +117,7 @@
       "instagramUrl": "",
       "driveUrl": "",
       "externalUrl": "",
-      "category": "",
+      "category": "Credit Card",
       "featured": false,
       "displayOrder": 3
     },
@@ -132,7 +132,7 @@
       "instagramUrl": "",
       "driveUrl": "",
       "externalUrl": "",
-      "category": "",
+      "category": "Investing",
       "featured": false,
       "displayOrder": 4
     },
@@ -147,7 +147,7 @@
       "instagramUrl": "",
       "driveUrl": "",
       "externalUrl": "",
-      "category": "",
+      "category": "Credit Card",
       "featured": false,
       "displayOrder": 5
     },
@@ -162,7 +162,7 @@
       "instagramUrl": "",
       "driveUrl": "",
       "externalUrl": "",
-      "category": "",
+      "category": "Trading",
       "featured": false,
       "displayOrder": 6
     },
@@ -177,7 +177,7 @@
       "instagramUrl": "",
       "driveUrl": "",
       "externalUrl": "",
-      "category": "",
+      "category": "Investments",
       "featured": false,
       "displayOrder": 7
     },
@@ -192,7 +192,7 @@
       "instagramUrl": "",
       "driveUrl": "",
       "externalUrl": "",
-      "category": "",
+      "category": "Trading",
       "featured": false,
       "displayOrder": 8
     },
@@ -207,7 +207,7 @@
       "instagramUrl": "",
       "driveUrl": "",
       "externalUrl": "",
-      "category": "",
+      "category": "Investing",
       "featured": false,
       "displayOrder": 9
     },
@@ -222,7 +222,7 @@
       "instagramUrl": "",
       "driveUrl": "",
       "externalUrl": "",
-      "category": "",
+      "category": "Safety",
       "featured": false,
       "displayOrder": 10
     }
