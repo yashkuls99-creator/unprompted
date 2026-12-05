@@ -4,25 +4,27 @@ import Icon from './Icon.astro';
 import { site, getBrands, resolveImage } from '../lib/content';
 
 const brands = getBrands();
-const followers = site.instagram.followerCount;
-const match = followers.match(/^([\d.]+)(.*)$/);
+/** Splits "55K+" into a number that counts up (55) and a suffix (K+). */
+const split = (v: string) => v.match(/^([\d.]+)(.*)$/);
+const stats = [
+  { value: site.instagram.followerCount, label: 'Instagram community following The Chartered Channel' },
+  { value: site.instagram.monthlyReach, label: 'Monthly reach across our Instagram content' },
+  { value: '2', label: 'Qualified Chartered Accountants behind every script' },
+].filter((s) => s.value);
 const groups = 2; // the list is duplicated once for a seamless loop
 ---
 <section class="section container" id="work" data-chapter-section="credibility" data-chapter-num="00" data-chapter-label="Credibility" aria-labelledby="cred-title">
   <h2 id="cred-title" class="sr-only">Why brands work with us</h2>
   <div class="stats">
-    {followers && (
-      <div class="stat" data-reveal>
-        <p class="stat__value">
-          {match ? <><span data-count={match[1]}>{match[1]}</span>{match[2]}</> : followers}
-        </p>
-        <p class="stat__label">Instagram community following The Chartered Channel</p>
-      </div>
-    )}
-    <div class="stat" data-reveal>
-      <p class="stat__value"><span data-count="2">2</span></p>
-      <p class="stat__label">Qualified Chartered Accountants behind every script</p>
-    </div>
+    {stats.map((st) => {
+      const m = split(st.value);
+      return (
+        <div class="stat" data-reveal>
+          <p class="stat__value">{m ? <><span data-count={m[1]}>{m[1]}</span>{m[2]}</> : st.value}</p>
+          <p class="stat__label">{st.label}</p>
+        </div>
+      );
+    })}
     <div class="stat" data-reveal>
       <p class="stat__value"><span class="serif">Finance</span></p>
       <p class="stat__label">Focused content creators — money, business and fintech</p>
