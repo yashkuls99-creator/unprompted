@@ -1,6 +1,8 @@
 ---
 import Icon from './Icon.astro';
-import { site } from '../lib/content';
+import { Image } from 'astro:assets';
+import { site, resolveImage } from '../lib/content';
+const logo = resolveImage(site.logo);
 
 interface Props { onHome?: boolean; }
 const { onHome = true } = Astro.props;
@@ -14,7 +16,9 @@ const links = [
 ---
 <header class="nav" data-nav>
   <a href="/" class="wordmark">
-    <span class="wordmark__mark" aria-hidden="true">CC</span>
+    {logo && typeof logo !== 'string'
+      ? <Image src={logo} alt="" width={38} height={38} densities={[1, 2]} class="wordmark__logo" loading="eager" />
+      : <span class="wordmark__mark" aria-hidden="true">CC</span>}
     <span class="wordmark__text">The <em>Chartered</em> Channel</span>
   </a>
   <nav class="nav__links" aria-label="Primary">

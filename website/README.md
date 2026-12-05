@@ -98,9 +98,10 @@ Copy an existing block inside `"items": [ … ]`, paste it, and edit it:
 | `videoUrl` | Direct MP4 link (Cloudinary or another CDN). Leave `""` to link out instead |
 | `instagramUrl` | Link to the reel on Instagram (shows "View on Instagram" for Instagram collaborations) |
 | `driveUrl` | Google Drive share link. Used **only as an external link**, never as a video source |
-| `externalUrl` | Any other link (YouTube, brand page, …) |
+| `externalUrl` | Any other link. **YouTube links play inside the website's player**; other links open in a new tab |
 | `category` | Optional small tag on the thumbnail, e.g. "Fintech" |
 | `featured` | `true` puts the video first |
+| `format` | `"vertical"` (9:16 reels, default) or `"landscape"` (16:9, e.g. YouTube videos). Landscape videos appear in a two-column row below the reels |
 | `displayOrder` | Lower numbers appear first |
 
 **What happens when someone clicks a video:**

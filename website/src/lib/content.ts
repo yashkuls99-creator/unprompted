@@ -15,6 +15,8 @@ export interface PortfolioItem {
   brandName: string;
   campaignTitle?: string;
   portfolioType: PortfolioType;
+  /** "vertical" (9:16, default) or "landscape" (16:9). */
+  format?: 'vertical' | 'landscape';
   thumbnail: string;
   videoUrl?: string;
   instagramUrl?: string;
@@ -98,8 +100,25 @@ export function getContact() {
 
 /** Where a card should send people when the video can't be played on-site. */
 export function externalFallback(item: PortfolioItem) {
+  const yt = youtubeId(item);
+  if (yt) return { href: `https://www.youtube.com/watch?v=${yt}`, label: 'Watch on YouTube' };
   if (item.instagramUrl) return { href: item.instagramUrl, label: 'Watch on Instagram' };
   if (item.driveUrl) return { href: item.driveUrl, label: 'Watch on Google Drive' };
   if (item.externalUrl) return { href: item.externalUrl, label: 'Watch video' };
   return undefined;
+}
+
+/** Returns the YouTube video id if any of the item's links is a YouTube link. */
+export function youtubeId(item: PortfolioItem): string | undefined {
+  for (const url of [item.videoUrl, item.externalUrl]) {
+    if (!url) continue;
+    const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/))([\w-]{11})/);
+    if (m) return m[1];
+  }
+  return undefined;
+}
+
+/** A hosted video file the browser can play directly (not a YouTube page). */
+export function directVideo(item: PortfolioItem): string | undefined {
+  return item.videoUrl && !/youtu\.?be/.test(item.videoUrl) ? item.videoUrl : undefined;
 }

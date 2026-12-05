@@ -25,18 +25,84 @@
       "name": "CA Yash Kulshrestha",
       "role": "Chartered Accountant · Co-founder",
       "bio": "",
-      "photo": "",
+      "photo": "founders/yash.jpg",
       "initials": "YK"
     },
     {
       "name": "CA Shubham Kumar",
       "role": "Chartered Accountant · Co-founder",
       "bio": "",
-      "photo": "",
+      "photo": "founders/shubham.jpg",
       "initials": "SK"
     }
   ],
-  "brands": [],
+  "brands": [
+    {
+      "name": "Bajaj Finance",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "HDFC Life",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Canara HSBC Life Insurance",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Slice",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Dhan",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "KreditPe",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Capmint",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Precize",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Sahi",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Invsify",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Safewent",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "PayRupik",
+      "logo": "",
+      "url": ""
+    },
+    {
+      "name": "Novelty Wealth",
+      "logo": "",
+      "url": ""
+    }
+  ],
   "_brandsExample": [
     {
       "name": "Brand Name",
@@ -48,5 +114,7 @@
     "title": "The Chartered Channel | Finance Creators & UGC Studio",
     "description": "A CA-led finance content studio specialising in UGC video production, fintech content and Instagram brand collaborations.",
     "ogImage": "/og-image.png"
-  }
+  },
+  "logo": "brand/logo.png",
+  "_brandsNote": "Names show as text in the \"Trusted by brands\" strip. Add a logo path (e.g. \"logos/dhan.png\" in src/assets/logos) to show a logo instead."
 }

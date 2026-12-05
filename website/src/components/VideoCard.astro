@@ -1,20 +1,25 @@
 ---
 import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
-import { resolveImage, externalFallback, type PortfolioItem } from '../lib/content';
+import { resolveImage, externalFallback, youtubeId, directVideo, type PortfolioItem } from '../lib/content';
 
 interface Props { item: PortfolioItem; eager?: boolean; }
 const { item, eager = false } = Astro.props;
 
 const thumb = resolveImage(item.thumbnail);
 const fallback = externalFallback(item);
-const playable = !!item.videoUrl;
+const video = directVideo(item);
+const yt = youtubeId(item);
+const playable = !!(video || yt);
+const landscape = item.format === 'landscape';
 const label = `${playable ? 'Play' : fallback?.label ?? 'View'}: ${item.brandName}${item.campaignTitle ? ` — ${item.campaignTitle}` : ''}`;
 const Tag = playable ? 'button' : fallback ? 'a' : 'div';
 const tagProps = playable
   ? {
       type: 'button' as const,
-      'data-video': item.videoUrl,
+      'data-video': video || '',
+      'data-youtube': video ? undefined : yt,
+      'data-format': item.format || 'vertical',
       'data-brand': item.brandName,
       'data-campaign': item.campaignTitle || '',
       'data-fallback': fallback?.href || '',
@@ -23,17 +28,22 @@ const tagProps = playable
   : fallback
     ? { href: fallback.href, target: '_blank', rel: 'noopener' }
     : {};
+const sizes = landscape
+  ? '(min-width: 700px) 46vw, 92vw'
+  : '(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw';
+const widths = landscape ? [480, 720, 960] : [240, 360, 540];
 ---
-<article class="vcard">
+<article class:list={['vcard', { 'vcard--landscape': landscape }]}>
   <Tag class="vcard__frame" aria-label={label} {...tagProps}>
     <span class="vcard__img">
       {thumb
         ? typeof thumb === 'string'
-          ? <img src={thumb} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" width="540" height="960" />
-          : <Picture src={thumb} alt="" formats={['avif', 'webp']} widths={[240, 360, 540]} sizes="(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+          ? <img src={thumb} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" onerror="this.remove()" width={landscape ? 960 : 540} height={landscape ? 540 : 960} />
+          : <Picture src={thumb} alt="" formats={['avif', 'webp']} widths={widths} sizes={sizes} loading={eager ? 'eager' : 'lazy'} decoding="async" />
         : null}
     </span>
     {item.category && <span class="vcard__tag">{item.category}</span>}
+    {yt && !video && <span class="vcard__tag vcard__tag--right"><Icon name="playFilled" /> <span class="vcard__tag-text">YouTube</span></span>}
     {!playable && fallback && (
       <span class="vcard__tag vcard__tag--right"><Icon name="external" /> <span class="vcard__tag-text">{item.instagramUrl ? 'Instagram' : 'External'}</span></span>
     )}
