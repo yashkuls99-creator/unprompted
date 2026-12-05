@@ -8,6 +8,22 @@ A fast, static portfolio website for **The Chartered Channel**, a CA-led finance
 
 ---
 
+## Accounts & services
+
+| Service | What it does | How to log in |
+|---|---|---|
+| GitHub | Stores the website code; every merge updates the live site | GitHub account: yashkuls99-creator |
+| Cloudflare | Hosts the website and manages the domain (DNS, HTTPS, www redirect) | "Sign in with GitHub" (yashkuls99-creator) |
+| Cloudinary | Stores and streams the portfolio videos | "Sign in with GitHub" (yashkuls99-creator) |
+| GoDaddy | Domain registration (thecharteredchannel.com), **renew here every year** | Your GoDaddy account |
+
+- Website: https://thecharteredchannel.com (www redirects here)
+- Cloudflare project name: thecharteredchannel (a Worker, under Workers & Pages)
+- Live site is built from the repository's default branch: `claude/gifted-ramanujan-5s63b8`
+- Videos: Cloudinary cloud "eqexefrq"
+
+---
+
 ## 1. What's inside
 
 ```
