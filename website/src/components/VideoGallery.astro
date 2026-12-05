@@ -5,24 +5,37 @@ import { site, getPortfolio, type PortfolioType } from '../lib/content';
 
 interface Props { type: PortfolioType; initial?: number; }
 const { type, initial = 12 } = Astro.props;
-const items = getPortfolio(type);
+const all = getPortfolio(type);
+const vertical = all.filter((i) => i.format !== 'landscape');
+const landscape = all.filter((i) => i.format === 'landscape');
 const id = `gallery-${type}`;
 ---
-{items.length > 0 ? (
+{all.length > 0 ? (
   <>
-    <ul class="gallery" id={id} data-gallery>
-      {items.map((item, i) => (
-        <li class="gallery__item" hidden={i >= initial} data-card>
-          <VideoCard item={item} />
-        </li>
-      ))}
-    </ul>
-    {items.length > initial && (
+    {vertical.length > 0 && (
+      <ul class="gallery" id={id} data-gallery>
+        {vertical.map((item, i) => (
+          <li class="gallery__item" hidden={i >= initial} data-card>
+            <VideoCard item={item} />
+          </li>
+        ))}
+      </ul>
+    )}
+    {vertical.length > initial && (
       <div class="gallery-more">
         <button class="btn btn--ghost" type="button" data-show-more={id} aria-controls={id}>
           Show more work <Icon name="plus" />
         </button>
       </div>
+    )}
+    {landscape.length > 0 && (
+      <ul class="gallery gallery--landscape">
+        {landscape.map((item) => (
+          <li class="gallery__item" data-card>
+            <VideoCard item={item} />
+          </li>
+        ))}
+      </ul>
     )}
   </>
 ) : (

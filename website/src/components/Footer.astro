@@ -1,13 +1,18 @@
 ---
 import Icon from './Icon.astro';
-import { site } from '../lib/content';
+import { Image } from 'astro:assets';
+import { site, resolveImage } from '../lib/content';
+const logo = resolveImage(site.logo);
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="container footer__inner">
-    <div>
-      <p class="footer__brand">{site.brandName}</p>
-      <p class="footer__tag">{site.tagline}</p>
+    <div class="footer__id">
+      {logo && typeof logo !== 'string' && <Image src={logo} alt="" width={44} height={44} densities={[1, 2]} class="footer__logo" />}
+      <div>
+        <p class="footer__brand">{site.brandName}</p>
+        <p class="footer__tag">{site.tagline}</p>
+      </div>
     </div>
     <div class="footer__links">
       <a href={site.instagram.url} target="_blank" rel="noopener"><Icon name="instagram" /> Instagram</a>
