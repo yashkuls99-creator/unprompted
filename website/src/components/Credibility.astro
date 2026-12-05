@@ -35,19 +35,24 @@ const groups = 2; // the list is duplicated once for a seamless loop
         <h3 class="display trusted__title" data-reveal>Trusted by <span class="serif grad-text">brands.</span></h3>
         <p class="eyebrow" data-reveal>Brands we've created with</p>
       </div>
-      <div class="marquee" data-marquee style={`--dur:${Math.max(24, brands.length * 6)}s`}>
+      <div class="marquee" data-marquee style={`--dur:${Math.max(24, brands.length * 4)}s`}>
         <div class="marquee__track">
           {Array.from({ length: groups }, (_, g) => (
             <ul class="marquee__group" aria-hidden={g > 0 ? 'true' : undefined}>
               {brands.map((b) => {
                 const logo = resolveImage(b.logo);
+                // Size each logo by visual weight so wide wordmarks and square icons look balanced.
+                const ratio = logo && typeof logo !== 'string' ? logo.width / logo.height : 2;
+                const h = Math.round(Math.min(58, Math.max(22, Math.sqrt(4400 / ratio))));
+                const w = Math.min(152, Math.round(h * ratio));
+                const hh = Math.round(w / ratio);
                 const inner = logo
                   ? typeof logo === 'string'
-                    ? <img src={logo} alt={g ? '' : b.name} loading="lazy" height="44" />
-                    : <Image src={logo} alt={g ? '' : b.name} height={88} loading="lazy" />
+                    ? <img src={logo} alt={g ? '' : b.name} loading="lazy" height={hh} />
+                    : <Image src={logo} alt={g ? '' : b.name} width={w} height={hh} densities={[1, 2]} loading="lazy" />
                   : <span>{b.name}</span>;
                 return (
-                  <li class:list={['marquee__item', { 'marquee__item--text': !logo, 'marquee__item--placeholder': b.placeholder }]}>
+                  <li class:list={['marquee__item', { 'marquee__item--text': !logo, 'marquee__item--placeholder': b.placeholder }]} title={b.name}>
                     {b.url && !g ? <a href={b.url} target="_blank" rel="noopener">{inner}</a> : inner}
                   </li>
                 );
